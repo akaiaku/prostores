@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stone Ascent – Spider Climb</title>
+    <meta name="description" content="Move one leg at a time, untangle your spider and outrun the rising flames.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #2b1a3d 0%, #b8452a 60%, #f39c34 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        .header { text-align: center; padding: 60px 0 40px; color: white; }
+
+        .app-icon {
+            width: 140px; height: 140px;
+            border-radius: 30px;
+            margin: 0 auto 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+            display: block;
+        }
+
+        .header h1 {
+            font-size: clamp(2.2rem, 7vw, 3.5rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.35);
+        }
+
+        .header .tagline { font-size: clamp(1.05rem, 3vw, 1.3rem); opacity: 0.95; margin-bottom: 10px; }
+        .header .subtitle { font-size: 1.1rem; opacity: 0.85; max-width: 700px; margin: 0 auto; }
+
+        .new-badge {
+            display: inline-block;
+            background: #27ae60; color: white;
+            padding: 4px 12px; border-radius: 12px;
+            font-size: 0.75rem; font-weight: 600;
+            margin-left: 10px; vertical-align: middle;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: clamp(30px, 6vw, 50px) clamp(20px, 5vw, 40px);
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .hook {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #b8452a;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .intro { color: #555; text-align: center; max-width: 760px; margin: 0 auto; }
+
+        .features h2, .screenshots h2 {
+            color: #b8452a;
+            font-size: 2rem;
+            margin: 40px 0 30px;
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-item {
+            padding: 25px;
+            background: #fff6ef;
+            border-radius: 15px;
+            border-left: 4px solid #e8692e;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(184, 69, 42, 0.18); }
+        .feature-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+        .feature-item h3 { color: #2c3e50; margin-bottom: 10px; font-size: 1.2rem; }
+        .feature-item p { color: #666; font-size: 0.95rem; }
+
+        .screenshot-strip {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 12px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .screenshot-strip img {
+            flex: 0 0 auto;
+            width: clamp(170px, 42vw, 220px);
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            scroll-snap-align: start;
+        }
+
+        .tagline-motto {
+            font-size: 1.5rem;
+            color: #b8452a;
+            font-weight: 600;
+            margin: 40px 0 20px;
+            text-align: center;
+        }
+
+        .download-section { text-align: center; margin: 40px 0; }
+        .download-section h2 { color: #2c3e50; margin-bottom: 10px; font-size: 1.8rem; }
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #e8692e, #b8452a);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px rgba(184, 69, 42, 0.4);
+        }
+
+        .download-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(184, 69, 42, 0.5); }
+
+        .info-table { width: 100%; border-collapse: collapse; margin: 40px 0; }
+        .info-table th, .info-table td { padding: 15px 20px; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .info-table th { background: linear-gradient(135deg, #e8692e, #b8452a); color: white; font-weight: 600; width: 35%; }
+        .info-table tr:hover { background: #fff6ef; }
+        .info-table a { color: #b8452a; text-decoration: none; font-weight: 500; }
+        .info-table a:hover { text-decoration: underline; }
+
+        .contact-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .contact-section h2 { margin-bottom: 20px; font-size: 1.8rem; }
+        .contact-info { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 25px; }
+        .contact-item { display: flex; align-items: center; gap: 10px; }
+        .contact-item a { color: #f5b041; text-decoration: none; font-weight: 500; }
+        .contact-item a:hover { color: #f8c471; }
+
+        .footer { text-align: center; padding: 30px 20px; color: white; opacity: 0.85; font-size: 0.95rem; }
+        .footer a { color: white; }
+
+        @media (max-width: 768px) {
+            .feature-grid { grid-template-columns: 1fr; }
+            .download-buttons { flex-direction: column; align-items: center; }
+            .contact-info { flex-direction: column; gap: 20px; }
+            .contact-section { padding: 30px 20px; }
+            .app-icon { width: 110px; height: 110px; }
+            .info-table th, .info-table td { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <img src="ic_launcher.png" alt="Stone Ascent Icon" class="app-icon">
+            <h1>Stone Ascent <span class="new-badge">NEW</span></h1>
+            <p class="tagline">Spider Climb</p>
+            <p class="subtitle">Move one leg at a time, untangle your spider and outrun the rising flames.</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <p class="hook">One foot is caught. The fire is rising. Do you pull it free or reach for the ice crystal?</p>
+            <p class="intro">Guide a little stone spider up an endless trail of floating rocks. Drag a foot to a glowing foothold, then choose your next move. Some rocks drift. Others stay put. A safe step for one leg can leave another in a knot.</p>
+
+            <!-- Features Section -->
+            <section class="features">
+                <h2>✨ Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">🕷️</span>
+                        <h3>Grow From Four Legs to Eight</h3>
+                        <p>Grow a new leg every 40 meters until you have eight. Extra legs follow the ones ahead, or move each one yourself to reach a crystal or escape the flames.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">⏱️</span>
+                        <h3>Beat the Countdown</h3>
+                        <p>Tangled legs turn red, so untangle them before they break. If a foot touches fire, you have just 1.5 seconds to move it. Keep at least three legs.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">💎</span>
+                        <h3>Choose Who Gets the Upgrade</h3>
+                        <p>A purple crystal adds a joint to the leg that picks it up. Give your front foot more reach or help a rear foot catch up.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">❄️</span>
+                        <h3>Freeze the Fire</h3>
+                        <p>Collect blue crystals to freeze the flames for five seconds at a time, and grab a green shield to survive a hit.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">🏔️</span>
+                        <h3>Climb Through Five Regions</h3>
+                        <p>Forest Creek, Red Rock Pass, Glacier River, Snow Summit and the floating Sky Islands. Unlock each region by reaching it without Auto.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">🏆</span>
+                        <h3>Beat Your Personal Best</h3>
+                        <p>Practice from any unlocked region or start from the bottom. Works offline and needs no account.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screenshots -->
+            <section class="screenshots">
+                <h2>📸 Screenshots</h2>
+                <div class="screenshot-strip">
+                    <img src="screenshots/01-Forest-Creek.jpg" alt="Forest Creek" loading="lazy">
+                    <img src="screenshots/02-Sky-Islands.jpg" alt="Sky Islands" loading="lazy">
+                    <img src="screenshots/03-Eighth-Leg.jpg" alt="Eighth leg" loading="lazy">
+                    <img src="screenshots/04-Red-Rock-Pass.jpg" alt="Red Rock Pass" loading="lazy">
+                    <img src="screenshots/05-Snow-Summit.jpg" alt="Snow Summit" loading="lazy">
+                    <img src="screenshots/06-Extra-Joint.jpg" alt="Extra joint upgrade" loading="lazy">
+                    <img src="screenshots/07-Tangled-Legs.jpg" alt="Tangled legs" loading="lazy">
+                    <img src="screenshots/08-Freeze-Fire.jpg" alt="Freeze the fire" loading="lazy">
+                </div>
+            </section>
+
+            <p class="tagline-motto">How high can you climb with all eight legs intact?</p>
+
+            <!-- Download Section -->
+            <section class="download-section">
+                <h2>Download Stone Ascent</h2>
+                <p style="color: #666; margin-bottom: 20px;">Available on mobile</p>
+                <div class="download-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=com.prostores.spiders" class="download-btn" target="_blank" rel="noopener noreferrer">📱 Google Play</a>
+                    <a href="#" class="download-btn">🍎 App Store</a>
+                </div>
+            </section>
+
+            <!-- App Info Table -->
+            <table class="info-table">
+                <tr>
+                    <th>Platform</th>
+                    <td>Android, iOS</td>
+                </tr>
+                <tr>
+                    <th>Category</th>
+                    <td>Game · Arcade / Puzzle</td>
+                </tr>
+                <tr>
+                    <th>Price</th>
+                    <td>Free (with ads)</td>
+                </tr>
+                <tr>
+                    <th>Internet</th>
+                    <td>Not required to play</td>
+                </tr>
+                <tr>
+                    <th>Privacy Policy</th>
+                    <td><a href="privacy_policy.html">View Privacy Policy</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <h2>📞 Contact & Support</h2>
+            <p>Have questions or feedback? We'd love to hear from you!</p>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span>Email: <a href="mailto:setephentera@gmail.com">setephentera@gmail.com</a></span>
+                </div>
+                <div class="contact-item">
+                    <span>👨‍💻</span>
+                    <span>Developer: Superman 🦸‍♂️</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Location: Metropolis (Vietnam) 🌍</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 Stone Ascent. All applications developed with super powers from Vietnam 🇻🇳💪</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">
+                <a href="privacy_policy.html">Privacy Policy</a> · <a href="../index.html">ProStores</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
