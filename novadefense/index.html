@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Defense – Island Tower Defense</title>
+    <meta name="description" content="Build 7 tower types, call down meteors and defend the crystal spire across 64 3D tower defense stages.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #0f0c29 0%, #3a1c71 55%, #6a3fd0 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        .header { text-align: center; padding: 60px 0 40px; color: white; }
+
+        .app-icon {
+            width: 140px; height: 140px;
+            border-radius: 30px;
+            margin: 0 auto 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+            display: block;
+        }
+
+        .header h1 {
+            font-size: clamp(2.2rem, 7vw, 3.5rem);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.35);
+        }
+
+        .header .tagline { font-size: clamp(1.05rem, 3vw, 1.3rem); opacity: 0.95; margin-bottom: 10px; }
+        .header .subtitle { font-size: 1.1rem; opacity: 0.85; max-width: 700px; margin: 0 auto; }
+
+        .new-badge {
+            display: inline-block;
+            background: #27ae60; color: white;
+            padding: 4px 12px; border-radius: 12px;
+            font-size: 0.75rem; font-weight: 600;
+            margin-left: 10px; vertical-align: middle;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: clamp(30px, 6vw, 50px) clamp(20px, 5vw, 40px);
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .hook {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #5b2bbf;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .intro { color: #555; text-align: center; max-width: 760px; margin: 0 auto; }
+
+        .features h2, .screenshots h2 {
+            color: #5b2bbf;
+            font-size: 2rem;
+            margin: 40px 0 30px;
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-item {
+            padding: 25px;
+            background: #f4efff;
+            border-radius: 15px;
+            border-left: 4px solid #8e5cf7;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(91, 43, 191, 0.18); }
+        .feature-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+        .feature-item h3 { color: #2c3e50; margin-bottom: 10px; font-size: 1.2rem; }
+        .feature-item p { color: #666; font-size: 0.95rem; }
+
+        .screenshot-strip {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 12px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .screenshot-strip img {
+            flex: 0 0 auto;
+            width: clamp(280px, 80vw, 480px);
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            scroll-snap-align: start;
+        }
+
+        .tagline-motto {
+            font-size: 1.5rem;
+            color: #5b2bbf;
+            font-weight: 600;
+            margin: 40px 0 20px;
+            text-align: center;
+        }
+
+        .download-section { text-align: center; margin: 40px 0; }
+        .download-section h2 { color: #2c3e50; margin-bottom: 10px; font-size: 1.8rem; }
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #8e5cf7, #5b2bbf);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 20px rgba(91, 43, 191, 0.4);
+        }
+
+        .download-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(91, 43, 191, 0.5); }
+
+        .info-table { width: 100%; border-collapse: collapse; margin: 40px 0; }
+        .info-table th, .info-table td { padding: 15px 20px; text-align: left; border-bottom: 1px solid #ecf0f1; }
+        .info-table th { background: linear-gradient(135deg, #8e5cf7, #5b2bbf); color: white; font-weight: 600; width: 35%; }
+        .info-table tr:hover { background: #f4efff; }
+        .info-table a { color: #5b2bbf; text-decoration: none; font-weight: 500; }
+        .info-table a:hover { text-decoration: underline; }
+
+        .contact-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .contact-section h2 { margin-bottom: 20px; font-size: 1.8rem; }
+        .contact-info { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 25px; }
+        .contact-item { display: flex; align-items: center; gap: 10px; }
+        .contact-item a { color: #c9a8ff; text-decoration: none; font-weight: 500; }
+        .contact-item a:hover { color: #e0ccff; }
+
+        .footer { text-align: center; padding: 30px 20px; color: white; opacity: 0.85; font-size: 0.95rem; }
+        .footer a { color: white; }
+
+        @media (max-width: 768px) {
+            .feature-grid { grid-template-columns: 1fr; }
+            .download-buttons { flex-direction: column; align-items: center; }
+            .contact-info { flex-direction: column; gap: 20px; }
+            .contact-section { padding: 30px 20px; }
+            .app-icon { width: 110px; height: 110px; }
+            .info-table th, .info-table td { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <img src="ic_launcher.png" alt="Nova Defense Icon" class="app-icon">
+            <h1>Nova Defense <span class="new-badge">NEW</span></h1>
+            <p class="tagline">Island Tower Defense</p>
+            <p class="subtitle">Build 7 tower types, call down meteors and defend the crystal spire across 64 3D tower defense stages.</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <p class="hook">The purple gate has opened. A horde is marching on the crystal spire and you have gold for just one more tower. Cannon at the bend, or Frost near the goal?</p>
+            <p class="intro">In Nova Defense you can reshape your defense mid-battle. Lift a tower and pick a new tile – it keeps firing from its old spot until you set it down. Save Freeze for when the boss speeds up, or use it now to stop the whole wave? Choose how to protect the spire across 8 islands, from the pine forests to the Eternal Gate.</p>
+
+            <!-- Features Section -->
+            <section class="features">
+                <h2>✨ Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <span class="feature-icon">🗼</span>
+                        <h3>Seven Towers, Three Upgrade Tiers</h3>
+                        <p>Laser for speed, Cannon for splash and Frost to slow. Lightning chains through up to four targets, Sniper pierces armor, Poison wears enemies down and Flame sweeps a whole corner. Preview the next tier's look, damage and range before you spend gold.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">☄️</span>
+                        <h3>Time Your Strikes</h3>
+                        <p>Scout each wave before it arrives. Call enemies early for bonus gold or use the full prep time. When the line is breaking, call a Meteor, freeze the entire map or send in reinforcements.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">🏝️</span>
+                        <h3>Conquer Eight Islands</h3>
+                        <p>64 stages across 8 islands, with 7 to 20 waves per stage. Every island has its own boss. The more health your base keeps, the better your chance at three stars.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">👑</span>
+                        <h3>Bosses With a Twist</h3>
+                        <p>The Shield Lord raises armor at half health. The Blood King speeds up when badly wounded. Plan your towers and skills around their tricks.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">📈</span>
+                        <h3>Easy, Normal, Hard</h3>
+                        <p>Clear Easy to unlock Normal, then beat Normal to unlock Hard. Keep the towers and skills you have unlocked to face new enemies. Progress is saved separately for each difficulty.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">🤖</span>
+                        <h3>Build or Go Auto</h3>
+                        <p>Place and upgrade every tower yourself, or switch on Auto Towers and focus on your skills. Works offline and needs no account.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screenshots -->
+            <section class="screenshots">
+                <h2>📸 Screenshots</h2>
+                <div class="screenshot-strip">
+                    <img src="screenshots/01-Meteor.jpg" alt="Meteor strike" loading="lazy">
+                    <img src="screenshots/02-Volcano.jpg" alt="Volcano island" loading="lazy">
+                    <img src="screenshots/03-Sakura.jpg" alt="Sakura island" loading="lazy">
+                    <img src="screenshots/04-Build.jpg" alt="Building towers" loading="lazy">
+                    <img src="screenshots/05-Upgrade.jpg" alt="Tower upgrade" loading="lazy">
+                    <img src="screenshots/06-Frost.jpg" alt="Frost island" loading="lazy">
+                    <img src="screenshots/07-Campaign.jpg" alt="Campaign map" loading="lazy">
+                    <img src="screenshots/08-Boss.jpg" alt="Boss fight" loading="lazy">
+                </div>
+            </section>
+
+            <p class="tagline-motto">Can you hold the crystal spire through all 64 stages?</p>
+
+            <!-- Download Section -->
+            <section class="download-section">
+                <h2>Download Nova Defense</h2>
+                <p style="color: #666; margin-bottom: 20px;">Available on mobile</p>
+                <div class="download-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=com.prostores.novadefense" class="download-btn" target="_blank" rel="noopener noreferrer">📱 Google Play</a>
+                    <a href="#" class="download-btn">🍎 App Store</a>
+                </div>
+            </section>
+
+            <!-- App Info Table -->
+            <table class="info-table">
+                <tr>
+                    <th>Platform</th>
+                    <td>Android, iOS, macOS</td>
+                </tr>
+                <tr>
+                    <th>Category</th>
+                    <td>Game · Strategy / Tower Defense</td>
+                </tr>
+                <tr>
+                    <th>Price</th>
+                    <td>Free (with ads)</td>
+                </tr>
+                <tr>
+                    <th>Internet</th>
+                    <td>Not required to play</td>
+                </tr>
+                <tr>
+                    <th>Privacy Policy</th>
+                    <td><a href="privacy_policy.html">View Privacy Policy</a></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <h2>📞 Contact & Support</h2>
+            <p>Have questions or feedback? We'd love to hear from you!</p>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span>Email: <a href="mailto:setephentera@gmail.com">setephentera@gmail.com</a></span>
+                </div>
+                <div class="contact-item">
+                    <span>👨‍💻</span>
+                    <span>Developer: Superman 🦸‍♂️</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Location: Metropolis (Vietnam) 🌍</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 Nova Defense. All applications developed with super powers from Vietnam 🇻🇳💪</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">
+                <a href="privacy_policy.html">Privacy Policy</a> · <a href="../index.html">ProStores</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
