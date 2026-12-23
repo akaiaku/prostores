@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drive Academy 3D · Google Play</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef5ff;color:#122d51;font:16px/1.56 system-ui,sans-serif}main{max-width:1136px;margin:auto;padding:28px}header,nav,.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header>img{width:88px;border-radius:21%}h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,32px);letter-spacing:-1px}h2{font-size:21px}code,small,footer{color:#4c6481}code{word-break:break-word}nav{margin-left:auto;gap:4px}button,a{font:inherit;font-weight:650;color:inherit;text-decoration:none}button{border:0;border-radius:8px;background:#dfeafa;cursor:pointer;padding:9px 16px}button[aria-pressed=true]{background:#1654cf;color:#ffffff}button:hover,a:hover{color:#064aca}button[aria-pressed=true]:hover{color:#ffffff}button:focus-visible,a:focus-visible{outline:3px solid #55e3ca}figure{margin:0}figure img{width:100%;display:block;border-radius:10px}.media{margin:26px 0 30px;display:grid;grid-template-columns:2fr 1fr;gap:14px}.media img{height:100%;object-fit:cover}.media a{display:block;height:100%}.grid{margin:12px 0 36px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}figcaption{padding:7px 0;color:#365478;font-size:14px}.row{justify-content:space-between;gap:8px}.box{padding:20px;margin:12px 0;background:#ffffff;border-radius:15px}.box button{font-size:14px}.box p{color:#102e51;white-space:pre-line;max-width:78ch;margin-top:12px}.box b{margin-right:12px}footer{margin:28px 0}footer a{color:#0e50bf} @media(max-width:700px){main{padding:16px}nav{margin:0}header>img{width:58px}.grid{grid-template-columns:1fr}.media{grid-template-columns:1fr}.media figure+figure{display:none}code{font-size:11px}}
+</style>
+<main>
+<header><a href="icon.png"><img src="icon.png" width="80" height="80" alt="App icon" style="display:block;border-radius:20%"></a><div><h1>Drive Academy 3D</h1><code>com.prostores.drivingacademy</code></div><nav><button id="en" onclick="show('en-US')">English</button><button id="vi" onclick="show('vi-VN')">Tiếng Việt</button></nav></header>
+<div class="media"><figure><a href="featureGraphic.png"><img src="featureGraphic.png" alt="Feature graphic"></a></figure><figure><a href="icon.png"><img src="icon.png" alt="512 × 512"></a></figure></div>
+<div class="row"><h2 id="shots"></h2><small>8 × 1920 × 1080 · JPG</small></div>
+<div id="gallery" class="grid"></div>
+<div class="row"><h2 id="copy"></h2><small>0.17.3 · 36</small></div>
+<section id="text"></section>
+<footer><a href="icon.png">Icon PNG</a> · <a href="featureGraphic.png">Feature graphic PNG</a> · <a href="privacy_policy.html">Privacy Policy</a> · <a href="terms_of_service.html">Terms of Service</a> · <a href="../index.html">ProStores</a></footer>
+</main>
+<script>
+const listings={"en-US": {"fields": [{"value": "Drive Academy 3D", "max": 30}, {"value": "Practice parking, hill starts and city driving with step-by-step voice coaching.", "max": 80}, {"value": "When should you start turning into a parking space? Watch a demonstration in Drive Academy 3D, listen for the mirror and steering cues, then try the same maneuver yourself. Switch between the driver’s seat and an outside view to see how the rear wheels track around a corner.\n\nGet to know the car while parked\nAdjust the seat, steering wheel and all three mirrors. Try the pedals, gear selector, parking brake and lights with step-by-step guidance in English or Vietnamese.\n\nChoose your transmission\nUse the clutch and H-pattern shifter in a manual car, or select P, R, N and D in an automatic. Adjust the touch steering wheel, pedal size and seating position to suit your screen.\n\nPractice one skill at a time\nReverse into a bay, park parallel to the curb, start on a hill and follow S- and Z-shaped bends. Try the 11-stage car course or the 10-stage truck course. Review your points and replay a run to see where a wheel crossed the line.\n\nTake the road lessons\nPractice 12 scenarios, including passing a vehicle, making a U-turn and yielding at a crossing. Listen to the steps for your transmission or take over from a demonstration.\n\nExplore roads inspired by Vietnam\nShare city streets with motorcycles, buses and trucks. Follow directions through intersections and roundabouts, or work toward an 800 km in-game distance goal on highways and expressways. Try the same route by day, at night or in the rain.\n\nChoose English or Vietnamese in Settings. English coaching is prerecorded and works without a device speech engine.\n\nDrive Academy 3D is an independent simulation game. Practice scores and virtual distances do not count toward a driving licence, an official test or certified driving hours.", "max": 4000}, {"value": "Start with a guided cabin tour. Adjust your seat, steering wheel and mirrors, then try the pedals, gear selector, parking brake and lights while the car stays still. Offline voice guidance covers both manual and automatic cars.", "max": 500}], "images": ["en-US/phoneScreenshots/01-urban.jpg", "en-US/phoneScreenshots/02-home.jpg", "en-US/phoneScreenshots/03-road.jpg", "en-US/phoneScreenshots/04-lessons.jpg", "en-US/phoneScreenshots/05-truck.jpg", "en-US/phoneScreenshots/06-rain.jpg", "en-US/phoneScreenshots/07-dat.jpg", "en-US/phoneScreenshots/08-park.jpg"]}, "vi-VN": {"fields": [{"value": "Drive Academy 3D", "max": 30}, {"value": "Luyện ghép xe, đề-pa dốc và lái trong phố với hướng dẫn bằng giọng nói.", "max": 80}, {"value": "Khi nào nên bắt đầu đánh lái để lùi vào chuồng? Trong Drive Academy 3D, bạn có thể xem xe lái mẫu, nghe hướng dẫn căn gương và trả lái, rồi tự thử lại. Đổi từ góc nhìn trong cabin sang góc sau xe để xem bánh sau đi sát vạch đến đâu.\n\nLàm quen với xe khi xe đứng yên\nChỉnh ghế, vô lăng và ba gương. Thử bàn đạp, cần số, phanh tay và đèn với lời hướng dẫn từng bước bằng tiếng Việt hoặc tiếng Anh.\n\nChọn xe số sàn hoặc số tự động\nTập bắt côn và chuyển số với cần số chữ H, hoặc chọn P, R, N, D trên xe tự động. Bạn có thể đổi bên vô lăng cảm ứng, chỉnh kích thước bàn đạp và tư thế ngồi.\n\nLuyện từng kỹ năng\nTập lùi chuồng, đỗ song song, khởi hành ngang dốc, qua đường chữ S và chữ Z. Thử sức với 11 bài sa hình ô tô hoặc 10 bài xe tải hạng C. Xem lại điểm và phát lại lượt lái để tìm vị trí bánh xe chạm vạch.\n\nTập lái đường trường\nLuyện 12 tình huống, từ vượt xe và quay đầu đến dừng nhường người đi bộ. Nghe hướng dẫn theo từng loại hộp số hoặc tiếp quản xe từ chế độ lái mẫu.\n\nKhám phá những cung đường lấy cảm hứng từ Việt Nam\nLái xe giữa dòng xe máy, xe buýt và xe tải trong phố. Theo chỉ dẫn qua ngã tư và vòng xuyến, hoặc tích lũy 800 km trong game qua các chặng quốc lộ và cao tốc. Thử lái ban ngày, ban đêm và khi trời mưa.\n\nChọn tiếng Việt hoặc tiếng Anh trong Tùy chỉnh. Giọng hướng dẫn tiếng Anh được thu sẵn và có thể phát ngoại tuyến.\n\nDrive Academy 3D là trò chơi mô phỏng độc lập. Điểm thi, số giờ và quãng đường trong game không có giá trị xác nhận thực hành DAT hay sát hạch cấp giấy phép lái xe.", "max": 4000}, {"value": "Bài đầu tiên đưa bạn vào cabin để chỉnh tư thế lái và ba gương. Thử bàn đạp, cần số, phanh tay và đèn khi xe đứng yên. Lời hướng dẫn ngoại tuyến có phần riêng cho xe số sàn và xe tự động.", "max": 500}], "images": ["vi-VN/phoneScreenshots/01-urban.jpg", "vi-VN/phoneScreenshots/02-home.jpg", "vi-VN/phoneScreenshots/03-road.jpg", "vi-VN/phoneScreenshots/04-lessons.jpg", "vi-VN/phoneScreenshots/05-truck.jpg", "vi-VN/phoneScreenshots/06-rain.jpg", "vi-VN/phoneScreenshots/07-dat.jpg", "vi-VN/phoneScreenshots/08-park.jpg"]}};
+const el=id=>document.getElementById(id);
+function show(locale){
+ const v=locale==='vi-VN', data=listings[locale];
+ document.documentElement.lang=locale;
+ const banner=v?'vi-VN/featureGraphic.png':'featureGraphic.png';
+ document.querySelector('.media img').src=banner;
+ document.querySelector('.media a').href=banner;
+ document.querySelector('footer a[href$="featureGraphic.png"]').href=banner;
+ el('vi').setAttribute('aria-pressed',String(v));el('en').setAttribute('aria-pressed',String(!v));
+ el('shots').textContent=v?'Ảnh chụp trong game':'Phone screenshots';
+ el('copy').textContent=v?'Nội dung cửa hàng':'Store listing';
+ const captions=v?['Góc nhìn người lái','Màn hình chính','Tập vượt xe','Chọn bài tập','Xe tải hạng C','Lái xe trời mưa','Cao tốc','Đỗ song song']:['City driving','Home screen','Passing in a manual car','Lesson selection','Class C truck course','Reverse camera in the rain','Expressway driving','Parallel parking demo'];
+ el('gallery').replaceChildren();el('text').replaceChildren();
+ data.images.forEach((file,i)=>{
+  const fig=document.createElement('figure'),a=document.createElement('a'),img=new Image(),cap=document.createElement('figcaption');
+  img.alt=captions[i];img.src=a.href=file;cap.textContent='0'+(i+1)+'  ·  '+img.alt;
+  a.append(img);fig.append(a,cap);el('gallery').append(fig);
+ });
+ const labels=v?['Tên ứng dụng','Mô tả ngắn','Mô tả đầy đủ','Ghi chú phiên bản']:['App name','Short description','Full description','Release notes'];
+ data.fields.forEach((field,i)=>{
+  const box=document.createElement('article'),btn=document.createElement('button'),body=document.createElement('p'),bar=document.createElement('div'),info=document.createElement('div');
+  box.className='box';bar.className='row';body.textContent=field.value;
+  const title=document.createElement('b'),size=document.createElement('small');title.textContent=labels[i];size.textContent=[...field.value].length+' / '+field.max;info.append(title,size);
+  btn.textContent=v?'Sao chép':'Copy';
+  btn.onclick=async()=>{
+   try{await navigator.clipboard.writeText(field.value);btn.textContent=v?'Đã chép':'Copied'}
+   catch{const s=getSelection(),range=document.createRange();range.selectNodeContents(body);s.removeAllRanges();s.addRange(range);btn.textContent=v?'Đã chọn chữ':'Text selected'}
+   setTimeout(()=>btn.textContent=v?'Sao chép':'Copy',2000)
+  };
+  bar.append(info,btn);box.append(bar,body);el('text').append(box);
+ })
+}
+show('en-US');
+</script>
+</html>
